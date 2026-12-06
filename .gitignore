@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.aoc_session
+# AoC asks not to publish puzzle inputs
+days/*/input.txt

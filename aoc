@@ -1,0 +1,4 @@
+#!/bin/sh
+# Wrapper so you don't have to activate the venv: ./aoc run 1
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec "$DIR/.venv/bin/python" "$DIR/aoc.py" "$@"
