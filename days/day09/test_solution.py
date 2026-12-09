@@ -17,7 +17,7 @@ L...#...-.
 
 # Fill in the expected answers from the puzzle text; None = test is skipped.
 PART1 = 1853455
-PART2 = None
+PART2 = 2663193
 
 
 def test_part1():
