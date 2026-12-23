@@ -1,4 +1,5 @@
 """Day 12"""
+
 from utils import *  # noqa: F401,F403  (ints, lines, grid, Counter, defaultdict, ...)
 
 from typing import NamedTuple
@@ -21,7 +22,7 @@ def part1(data: str):
     mun = {}
     index = 0
     while index < len(xs):
-        room = xs[index].split("\"")[1]
+        room = xs[index].split('"')[1]
         rec_room = []
         index += 2
         while xs[index] != "":
@@ -35,28 +36,33 @@ def part1(data: str):
         index += 2
         mun[room] = mun_room
         rec[room] = rec_room
-    n, m = len(mun['T']), len(mun['T'][0])
+    n, m = len(mun["T"]), len(mun["T"][0])
     dirs = [[0, 1, "r"], [1, 0, "d"], [-1, 0, "u"], [0, -1, "l"]]
 
     def map_start(enter):
         match enter:
-            case "r": return State(0, n // 2, 0,     "r")
-            case "l": return State(0, n // 2, m - 1, "l")
-            case "d": return State(0, 0,      m // 2, "d")
-            case "u": return State(0, n - 1,  m // 2, "u")
-            case _:   raise ValueError(enter)
+            case "r":
+                return State(0, n // 2, 0, "r")
+            case "l":
+                return State(0, n // 2, m - 1, "l")
+            case "d":
+                return State(0, 0, m // 2, "d")
+            case "u":
+                return State(0, n - 1, m // 2, "u")
+            case _:
+                raise ValueError(enter)
 
     def map_finish(x, y):
         if x == -1:
-            return 'u'
+            return "u"
         if x == n:
-            return 'd'
+            return "d"
         if y == -1:
-            return 'l'
+            return "l"
         if y == m:
-            return 'r'
+            return "r"
         return None
-    
+
     @cache
     def get_paths(enter, room, degree):
         start = map_start(enter)
@@ -72,10 +78,16 @@ def part1(data: str):
             if finish:
                 res.append((finish, path))
                 continue
-            
+
             if degree == 0:
                 for i, j, d in dirs:
-                    if i + x >= 0 and i + x < n and j + y >= 0 and j + y < m and mun[room][i + x][j + y] != '.':
+                    if (
+                        i + x >= 0
+                        and i + x < n
+                        and j + y >= 0
+                        and j + y < m
+                        and mun[room][i + x][j + y] != "."
+                    ):
                         continue
                     heapq.heappush(pq, State(path + 1, i + x, j + y, d))
             else:
