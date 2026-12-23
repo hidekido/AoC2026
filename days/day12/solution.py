@@ -58,33 +58,7 @@ def part1(data: str):
         return None
     
     @cache
-    def get_mun_paths(enter, room):
-        start = map_start(enter)
-        res = []
-        if mun[room][start.x][start.y] != '.':
-            return res
-        visited = set()
-        pq = [start]
-        while pq:
-            path, x, y, d = heapq.heappop(pq)
-            if (x, y) in visited:
-                continue
-            visited.add((x, y))
-            finish = map_finish(x, y)
-            if finish:
-                res.append((finish, path))
-                continue
-            
-            for i, j, d in dirs:
-                if i + x >= 0 and i + x < n and j + y >= 0 and j + y < m and mun[room][i + x][j + y] != '.':
-                    continue
-                heapq.heappush(pq, State(path + 1, i + x, j + y, d))
-        return res
-
-    @cache
     def get_paths(enter, room, degree):
-        if degree == 0:
-            return get_mun_paths(enter, room)
         start = map_start(enter)
         res = []
         pq = [start]
@@ -99,19 +73,25 @@ def part1(data: str):
                 res.append((finish, path))
                 continue
             
-            next_rooms = get_paths(d, rec[room][x][y], degree - 1)
-            for d, cost in next_rooms:
-                i, j = x, y
-                match d:
-                    case "r":
-                        j += 1
-                    case "l":
-                        j -= 1
-                    case "u":
-                        i -= 1
-                    case "d":
-                        i += 1
-                heapq.heappush(pq, State(path + cost, i, j, d))
+            if degree == 0:
+                for i, j, d in dirs:
+                    if i + x >= 0 and i + x < n and j + y >= 0 and j + y < m and mun[room][i + x][j + y] != '.':
+                        continue
+                    heapq.heappush(pq, State(path + 1, i + x, j + y, d))
+            else:
+                next_rooms = get_paths(d, rec[room][x][y], degree - 1)
+                for d, cost in next_rooms:
+                    i, j = x, y
+                    match d:
+                        case "r":
+                            j += 1
+                        case "l":
+                            j -= 1
+                        case "u":
+                            i -= 1
+                        case "d":
+                            i += 1
+                    heapq.heappush(pq, State(path + cost, i, j, d))
         return res
 
     return get_paths("r", "T", 9)[1][1] - 1
